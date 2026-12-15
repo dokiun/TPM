@@ -1,0 +1,19 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| OpenFOAM v2412: initially empty die cavity                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      setFieldsDict;
+}
+
+defaultFieldValues
+(
+    volScalarFieldValue alpha.particles 0
+);
+
+regions
+(
+);

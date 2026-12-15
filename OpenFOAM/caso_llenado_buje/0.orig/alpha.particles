@@ -1,0 +1,35 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| OpenFOAM v2412: annular powder-filling base case                          |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      alpha.particles;
+}
+
+dimensions      [0 0 0 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    inlet
+    {
+        type fixedValue;
+        value uniform 0.4;
+    }
+    walls
+    {
+        type zeroGradient;
+    }
+    front
+    {
+        type wedge;
+    }
+    back
+    {
+        type wedge;
+    }
+}
