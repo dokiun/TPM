@@ -21,17 +21,19 @@ boundaryField
         p uniform 101325;
         value uniform 101325;
     }
-    walls
+    bottomWall
     {
         type fixedFluxPressure;
         value uniform 101325;
     }
-    front
+    innerWall
     {
-        type wedge;
+        type fixedFluxPressure;
+        value uniform 101325;
     }
-    back
+    outerWall
     {
-        type wedge;
+        type fixedFluxPressure;
+        value uniform 101325;
     }
 }

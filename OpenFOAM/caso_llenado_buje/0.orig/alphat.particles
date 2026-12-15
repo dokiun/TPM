@@ -20,17 +20,19 @@ boundaryField
         type calculated;
         value $internalField;
     }
-    walls
+    bottomWall
     {
         type calculated;
         value $internalField;
     }
-    front
+    innerWall
     {
-        type wedge;
+        type calculated;
+        value $internalField;
     }
-    back
+    outerWall
     {
-        type wedge;
+        type calculated;
+        value $internalField;
     }
 }

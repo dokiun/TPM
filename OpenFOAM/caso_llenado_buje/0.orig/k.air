@@ -20,17 +20,19 @@ boundaryField
         type fixedValue;
         value uniform 1e-5;
     }
-    walls
+    bottomWall
     {
         type kqRWallFunction;
         value uniform 1e-5;
     }
-    front
+    innerWall
     {
-        type wedge;
+        type kqRWallFunction;
+        value uniform 1e-5;
     }
-    back
+    outerWall
     {
-        type wedge;
+        type kqRWallFunction;
+        value uniform 1e-5;
     }
 }

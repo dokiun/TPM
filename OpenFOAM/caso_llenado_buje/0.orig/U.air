@@ -21,16 +21,16 @@ boundaryField
         phi phi.air;
         value uniform (0 0 0);
     }
-    walls
+    bottomWall
     {
         type noSlip;
     }
-    front
+    innerWall
     {
-        type wedge;
+        type noSlip;
     }
-    back
+    outerWall
     {
-        type wedge;
+        type noSlip;
     }
 }

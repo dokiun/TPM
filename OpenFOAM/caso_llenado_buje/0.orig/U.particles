@@ -20,17 +20,19 @@ boundaryField
         type fixedValue;
         value uniform (0 0 -0.03605234);
     }
-    walls
+    bottomWall
     {
         type fixedValue;
         value uniform (0 0 0);
     }
-    front
+    innerWall
     {
-        type wedge;
+        type fixedValue;
+        value uniform (0 0 0);
     }
-    back
+    outerWall
     {
-        type wedge;
+        type fixedValue;
+        value uniform (0 0 0);
     }
 }

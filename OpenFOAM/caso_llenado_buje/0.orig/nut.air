@@ -20,17 +20,19 @@ boundaryField
         type calculated;
         value $internalField;
     }
-    walls
+    bottomWall
     {
         type nutkWallFunction;
         value uniform 0;
     }
-    front
+    innerWall
     {
-        type wedge;
+        type nutkWallFunction;
+        value uniform 0;
     }
-    back
+    outerWall
     {
-        type wedge;
+        type nutkWallFunction;
+        value uniform 0;
     }
 }

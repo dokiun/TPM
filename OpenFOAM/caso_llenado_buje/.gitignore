@@ -4,3 +4,4 @@
 /constant/polyMesh/
 /log.*
 /*.foam
+!/caso_llenado_buje.foam
