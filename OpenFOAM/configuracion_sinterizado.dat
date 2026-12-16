@@ -1,0 +1,1389 @@
+CONFIGURACION OPENFOAM: caso_sinterizado_buje
+Copia textual de los archivos de configuracion existentes; las rutas son relativas al caso.
+Las entradas incluyen campos iniciales y fronteras, propiedades, malla, metodos numericos, controles y scripts.
+No contiene las matrices de la malla generada constant/polyMesh ni resultados temporales.
+IMPORTANTE: 0/qr existe, pero 0/T no selecciona el campo qr; ver tambien las condiciones de frontera de T.
+
+INDICE DE ARCHIVOS
+  0/DT
+  0/T
+  0/gradTx
+  0/gradTy
+  0/gradTz
+  0/qr
+  constant/transportProperties
+  system/blockMeshDict
+  system/controlDict
+  system/decomposeParDict
+  system/fvSchemes
+  system/fvSolution
+  createMesh.py
+  create_initial_fields.py
+  compress_vtk.py
+  Allrun
+  run_sinterizado.slurm
+
+==============================================================================
+ARCHIVO: 0/DT
+==============================================================================
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volScalarField;
+    object DT;
+}
+dimensions [0 2 -1 0 0 0 0];
+internalField uniform 1.0151273885e-05;
+boundaryField
+{
+    topSurface { type zeroGradient; }
+    bottomWall { type zeroGradient; }
+    innerWall { type zeroGradient; }
+    outerWall { type zeroGradient; }
+}
+
+
+==============================================================================
+ARCHIVO: 0/T
+==============================================================================
+/*--------------------------------*- C++ -*----------------------------------*\
+| OpenFOAM: The Open Source CFD Toolbox                                   |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 298.15;
+
+boundaryField
+{
+    topSurface
+    {
+        type            externalWallHeatFluxTemperature;
+        mode            coefficient;
+        h               uniform 25;
+        Ta              uniform 1393.15;
+        emissivity      0.65;
+        kappaMethod     function;
+        kappaValue      constant 32.5125;
+        alphaValue      constant 1.0151273885e-5;
+        value           uniform 298.15;
+    }
+
+    bottomWall
+    {
+        type            externalWallHeatFluxTemperature;
+        mode            coefficient;
+        h               uniform 25;
+        Ta              uniform 1393.15;
+        emissivity      0.65;
+        kappaMethod     function;
+        kappaValue      constant 32.5125;
+        alphaValue      constant 1.0151273885e-5;
+        value           uniform 298.15;
+    }
+
+    innerWall
+    {
+        type            externalWallHeatFluxTemperature;
+        mode            coefficient;
+        h               uniform 25;
+        Ta              uniform 1393.15;
+        emissivity      0.65;
+        kappaMethod     function;
+        kappaValue      constant 32.5125;
+        alphaValue      constant 1.0151273885e-5;
+        value           uniform 298.15;
+    }
+
+    outerWall
+    {
+        type            externalWallHeatFluxTemperature;
+        mode            coefficient;
+        h               uniform 25;
+        Ta              uniform 1393.15;
+        emissivity      0.65;
+        kappaMethod     function;
+        kappaValue      constant 32.5125;
+        alphaValue      constant 1.0151273885e-5;
+        value           uniform 298.15;
+    }
+}
+
+// ************************************************************************* //
+
+
+==============================================================================
+ARCHIVO: 0/gradTx
+==============================================================================
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volScalarField;
+    object gradTx;
+}
+dimensions [0 -1 0 1 0 0 0];
+internalField uniform 0;
+boundaryField
+{
+    topSurface { type zeroGradient; }
+    bottomWall { type zeroGradient; }
+    innerWall { type zeroGradient; }
+    outerWall { type zeroGradient; }
+}
+
+
+==============================================================================
+ARCHIVO: 0/gradTy
+==============================================================================
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volScalarField;
+    object gradTy;
+}
+dimensions [0 -1 0 1 0 0 0];
+internalField uniform 0;
+boundaryField
+{
+    topSurface { type zeroGradient; }
+    bottomWall { type zeroGradient; }
+    innerWall { type zeroGradient; }
+    outerWall { type zeroGradient; }
+}
+
+
+==============================================================================
+ARCHIVO: 0/gradTz
+==============================================================================
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volScalarField;
+    object gradTz;
+}
+dimensions [0 -1 0 1 0 0 0];
+internalField uniform 0;
+boundaryField
+{
+    topSurface { type zeroGradient; }
+    bottomWall { type zeroGradient; }
+    innerWall { type zeroGradient; }
+    outerWall { type zeroGradient; }
+}
+
+
+==============================================================================
+ARCHIVO: 0/qr
+==============================================================================
+/*--------------------------------*- C++ -*----------------------------------*\
+| OpenFOAM: The Open Source CFD Toolbox                                   |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      qr;
+}
+
+dimensions      [1 0 -3 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    topSurface
+    {
+        type            fixedValue;
+        value           uniform 213600.9863;
+    }
+
+    bottomWall
+    {
+        type            fixedValue;
+        value           uniform 213600.9863;
+    }
+
+    innerWall
+    {
+        type            fixedValue;
+        value           uniform 213600.9863;
+    }
+
+    outerWall
+    {
+        type            fixedValue;
+        value           uniform 213600.9863;
+    }
+}
+
+// ************************************************************************* //
+
+
+==============================================================================
+ARCHIVO: constant/transportProperties
+==============================================================================
+/*--------------------------------*- C++ -*----------------------------------*\
+| OpenFOAM: The Open Source CFD Toolbox                                   |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      transportProperties;
+}
+
+DT              [0 2 -1 0 0 0 0] 1.0151273885e-05;
+
+// ************************************************************************* //
+
+
+==============================================================================
+ARCHIVO: system/blockMeshDict
+==============================================================================
+/*--------------------------------*- C++ -*----------------------------------*\
+| OpenFOAM case: full 360-degree 3D annular die cavity                     |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+
+scale   1;
+
+vertices
+(
+    (0.00916517148534 0 0)
+    (0.00916517148534 0 0.020366598778)
+    (0.0152749490835 0 0)
+    (0.0152749490835 0 0.020366598778)
+    (0.00898906528519 0.00178803625641 0)
+    (0.00898906528519 0.00178803625641 0.020366598778)
+    (0.01498144522 0.00297999473548 0)
+    (0.01498144522 0.00297999473548 0.020366598778)
+    (0.00846751434726 0.00350735928223 0)
+    (0.00846751434726 0.00350735928223 0.020366598778)
+    (0.0141122128184 0.00584546994448 0)
+    (0.0141122128184 0.00584546994448 0.020366598778)
+    (0.0076205615816 0.00509189645777 0)
+    (0.0076205615816 0.00509189645777 0.020366598778)
+    (0.0127006559924 0.00848630702168 0)
+    (0.0127006559924 0.00848630702168 0.020366598778)
+    (0.00648075490802 0.00648075490802 0)
+    (0.00648075490802 0.00648075490802 0.020366598778)
+    (0.0108010200792 0.0108010200792 0)
+    (0.0108010200792 0.0108010200792 0.020366598778)
+    (0.00509189645777 0.0076205615816 0)
+    (0.00509189645777 0.0076205615816 0.020366598778)
+    (0.00848630702168 0.0127006559924 0)
+    (0.00848630702168 0.0127006559924 0.020366598778)
+    (0.00350735928223 0.00846751434726 0)
+    (0.00350735928223 0.00846751434726 0.020366598778)
+    (0.00584546994448 0.0141122128184 0)
+    (0.00584546994448 0.0141122128184 0.020366598778)
+    (0.00178803625641 0.00898906528519 0)
+    (0.00178803625641 0.00898906528519 0.020366598778)
+    (0.00297999473548 0.01498144522 0)
+    (0.00297999473548 0.01498144522 0.020366598778)
+    (0 0.00916517148534 0)
+    (0 0.00916517148534 0.020366598778)
+    (0 0.0152749490835 0)
+    (0 0.0152749490835 0.020366598778)
+    (-0.00178803625641 0.00898906528519 0)
+    (-0.00178803625641 0.00898906528519 0.020366598778)
+    (-0.00297999473548 0.01498144522 0)
+    (-0.00297999473548 0.01498144522 0.020366598778)
+    (-0.00350735928223 0.00846751434726 0)
+    (-0.00350735928223 0.00846751434726 0.020366598778)
+    (-0.00584546994448 0.0141122128184 0)
+    (-0.00584546994448 0.0141122128184 0.020366598778)
+    (-0.00509189645777 0.0076205615816 0)
+    (-0.00509189645777 0.0076205615816 0.020366598778)
+    (-0.00848630702168 0.0127006559924 0)
+    (-0.00848630702168 0.0127006559924 0.020366598778)
+    (-0.00648075490802 0.00648075490802 0)
+    (-0.00648075490802 0.00648075490802 0.020366598778)
+    (-0.0108010200792 0.0108010200792 0)
+    (-0.0108010200792 0.0108010200792 0.020366598778)
+    (-0.0076205615816 0.00509189645777 0)
+    (-0.0076205615816 0.00509189645777 0.020366598778)
+    (-0.0127006559924 0.00848630702168 0)
+    (-0.0127006559924 0.00848630702168 0.020366598778)
+    (-0.00846751434726 0.00350735928223 0)
+    (-0.00846751434726 0.00350735928223 0.020366598778)
+    (-0.0141122128184 0.00584546994448 0)
+    (-0.0141122128184 0.00584546994448 0.020366598778)
+    (-0.00898906528519 0.00178803625641 0)
+    (-0.00898906528519 0.00178803625641 0.020366598778)
+    (-0.01498144522 0.00297999473548 0)
+    (-0.01498144522 0.00297999473548 0.020366598778)
+    (-0.00916517148534 0 0)
+    (-0.00916517148534 0 0.020366598778)
+    (-0.0152749490835 0 0)
+    (-0.0152749490835 0 0.020366598778)
+    (-0.00898906528519 -0.00178803625641 0)
+    (-0.00898906528519 -0.00178803625641 0.020366598778)
+    (-0.01498144522 -0.00297999473548 0)
+    (-0.01498144522 -0.00297999473548 0.020366598778)
+    (-0.00846751434726 -0.00350735928223 0)
+    (-0.00846751434726 -0.00350735928223 0.020366598778)
+    (-0.0141122128184 -0.00584546994448 0)
+    (-0.0141122128184 -0.00584546994448 0.020366598778)
+    (-0.0076205615816 -0.00509189645777 0)
+    (-0.0076205615816 -0.00509189645777 0.020366598778)
+    (-0.0127006559924 -0.00848630702168 0)
+    (-0.0127006559924 -0.00848630702168 0.020366598778)
+    (-0.00648075490802 -0.00648075490802 0)
+    (-0.00648075490802 -0.00648075490802 0.020366598778)
+    (-0.0108010200792 -0.0108010200792 0)
+    (-0.0108010200792 -0.0108010200792 0.020366598778)
+    (-0.00509189645777 -0.0076205615816 0)
+    (-0.00509189645777 -0.0076205615816 0.020366598778)
+    (-0.00848630702168 -0.0127006559924 0)
+    (-0.00848630702168 -0.0127006559924 0.020366598778)
+    (-0.00350735928223 -0.00846751434726 0)
+    (-0.00350735928223 -0.00846751434726 0.020366598778)
+    (-0.00584546994448 -0.0141122128184 0)
+    (-0.00584546994448 -0.0141122128184 0.020366598778)
+    (-0.00178803625641 -0.00898906528519 0)
+    (-0.00178803625641 -0.00898906528519 0.020366598778)
+    (-0.00297999473548 -0.01498144522 0)
+    (-0.00297999473548 -0.01498144522 0.020366598778)
+    (0 -0.00916517148534 0)
+    (0 -0.00916517148534 0.020366598778)
+    (0 -0.0152749490835 0)
+    (0 -0.0152749490835 0.020366598778)
+    (0.00178803625641 -0.00898906528519 0)
+    (0.00178803625641 -0.00898906528519 0.020366598778)
+    (0.00297999473548 -0.01498144522 0)
+    (0.00297999473548 -0.01498144522 0.020366598778)
+    (0.00350735928223 -0.00846751434726 0)
+    (0.00350735928223 -0.00846751434726 0.020366598778)
+    (0.00584546994448 -0.0141122128184 0)
+    (0.00584546994448 -0.0141122128184 0.020366598778)
+    (0.00509189645777 -0.0076205615816 0)
+    (0.00509189645777 -0.0076205615816 0.020366598778)
+    (0.00848630702168 -0.0127006559924 0)
+    (0.00848630702168 -0.0127006559924 0.020366598778)
+    (0.00648075490802 -0.00648075490802 0)
+    (0.00648075490802 -0.00648075490802 0.020366598778)
+    (0.0108010200792 -0.0108010200792 0)
+    (0.0108010200792 -0.0108010200792 0.020366598778)
+    (0.0076205615816 -0.00509189645777 0)
+    (0.0076205615816 -0.00509189645777 0.020366598778)
+    (0.0127006559924 -0.00848630702168 0)
+    (0.0127006559924 -0.00848630702168 0.020366598778)
+    (0.00846751434726 -0.00350735928223 0)
+    (0.00846751434726 -0.00350735928223 0.020366598778)
+    (0.0141122128184 -0.00584546994448 0)
+    (0.0141122128184 -0.00584546994448 0.020366598778)
+    (0.00898906528519 -0.00178803625641 0)
+    (0.00898906528519 -0.00178803625641 0.020366598778)
+    (0.01498144522 -0.00297999473548 0)
+    (0.01498144522 -0.00297999473548 0.020366598778)
+);
+
+blocks
+(
+    hex (0 2 6 4 1 3 7 5) (15 6 52) simpleGrading (1 1 1)
+    hex (4 6 10 8 5 7 11 9) (15 6 52) simpleGrading (1 1 1)
+    hex (8 10 14 12 9 11 15 13) (15 6 52) simpleGrading (1 1 1)
+    hex (12 14 18 16 13 15 19 17) (15 6 52) simpleGrading (1 1 1)
+    hex (16 18 22 20 17 19 23 21) (15 6 52) simpleGrading (1 1 1)
+    hex (20 22 26 24 21 23 27 25) (15 6 52) simpleGrading (1 1 1)
+    hex (24 26 30 28 25 27 31 29) (15 6 52) simpleGrading (1 1 1)
+    hex (28 30 34 32 29 31 35 33) (15 6 52) simpleGrading (1 1 1)
+    hex (32 34 38 36 33 35 39 37) (15 6 52) simpleGrading (1 1 1)
+    hex (36 38 42 40 37 39 43 41) (15 6 52) simpleGrading (1 1 1)
+    hex (40 42 46 44 41 43 47 45) (15 6 52) simpleGrading (1 1 1)
+    hex (44 46 50 48 45 47 51 49) (15 6 52) simpleGrading (1 1 1)
+    hex (48 50 54 52 49 51 55 53) (15 6 52) simpleGrading (1 1 1)
+    hex (52 54 58 56 53 55 59 57) (15 6 52) simpleGrading (1 1 1)
+    hex (56 58 62 60 57 59 63 61) (15 6 52) simpleGrading (1 1 1)
+    hex (60 62 66 64 61 63 67 65) (15 6 52) simpleGrading (1 1 1)
+    hex (64 66 70 68 65 67 71 69) (15 6 52) simpleGrading (1 1 1)
+    hex (68 70 74 72 69 71 75 73) (15 6 52) simpleGrading (1 1 1)
+    hex (72 74 78 76 73 75 79 77) (15 6 52) simpleGrading (1 1 1)
+    hex (76 78 82 80 77 79 83 81) (15 6 52) simpleGrading (1 1 1)
+    hex (80 82 86 84 81 83 87 85) (15 6 52) simpleGrading (1 1 1)
+    hex (84 86 90 88 85 87 91 89) (15 6 52) simpleGrading (1 1 1)
+    hex (88 90 94 92 89 91 95 93) (15 6 52) simpleGrading (1 1 1)
+    hex (92 94 98 96 93 95 99 97) (15 6 52) simpleGrading (1 1 1)
+    hex (96 98 102 100 97 99 103 101) (15 6 52) simpleGrading (1 1 1)
+    hex (100 102 106 104 101 103 107 105) (15 6 52) simpleGrading (1 1 1)
+    hex (104 106 110 108 105 107 111 109) (15 6 52) simpleGrading (1 1 1)
+    hex (108 110 114 112 109 111 115 113) (15 6 52) simpleGrading (1 1 1)
+    hex (112 114 118 116 113 115 119 117) (15 6 52) simpleGrading (1 1 1)
+    hex (116 118 122 120 117 119 123 121) (15 6 52) simpleGrading (1 1 1)
+    hex (120 122 126 124 121 123 127 125) (15 6 52) simpleGrading (1 1 1)
+    hex (124 126 2 0 125 127 3 1) (15 6 52) simpleGrading (1 1 1)
+);
+
+edges
+(
+    arc 0 4 (0.00912103867954 0.000898343899623 0)
+    arc 1 5 (0.00912103867954 0.000898343899623 0.020366598778)
+    arc 2 6 (0.0152013960286 0.00149720682785 0)
+    arc 3 7 (0.0152013960286 0.00149720682785 0.020366598778)
+    arc 4 8 (0.00877052227823 0.0026605088466 0)
+    arc 5 9 (0.00877052227823 0.0026605088466 0.020366598778)
+    arc 6 10 (0.0146172149043 0.00443408366478 0)
+    arc 7 11 (0.0146172149043 0.00443408366478 0.020366598778)
+    arc 8 12 (0.00808295962432 0.00432043193064 0)
+    arc 9 13 (0.00808295962432 0.00432043193064 0.020366598778)
+    arc 10 14 (0.0134713024086 0.00720056115315 0)
+    arc 11 15 (0.0134713024086 0.00720056115315 0.020366598778)
+    arc 12 16 (0.00708477336503 0.0058143232385 0)
+    arc 13 17 (0.00708477336503 0.0058143232385 0.020366598778)
+    arc 14 18 (0.0118076953161 0.00969032511451 0)
+    arc 15 19 (0.0118076953161 0.00969032511451 0.020366598778)
+    arc 16 20 (0.0058143232385 0.00708477336503 0)
+    arc 17 21 (0.0058143232385 0.00708477336503 0.020366598778)
+    arc 18 22 (0.00969032511451 0.0118076953161 0)
+    arc 19 23 (0.00969032511451 0.0118076953161 0.020366598778)
+    arc 20 24 (0.00432043193064 0.00808295962432 0)
+    arc 21 25 (0.00432043193064 0.00808295962432 0.020366598778)
+    arc 22 26 (0.00720056115315 0.0134713024086 0)
+    arc 23 27 (0.00720056115315 0.0134713024086 0.020366598778)
+    arc 24 28 (0.0026605088466 0.00877052227823 0)
+    arc 25 29 (0.0026605088466 0.00877052227823 0.020366598778)
+    arc 26 30 (0.00443408366478 0.0146172149043 0)
+    arc 27 31 (0.00443408366478 0.0146172149043 0.020366598778)
+    arc 28 32 (0.000898343899623 0.00912103867954 0)
+    arc 29 33 (0.000898343899623 0.00912103867954 0.020366598778)
+    arc 30 34 (0.00149720682785 0.0152013960286 0)
+    arc 31 35 (0.00149720682785 0.0152013960286 0.020366598778)
+    arc 32 36 (-0.000898343899623 0.00912103867954 0)
+    arc 33 37 (-0.000898343899623 0.00912103867954 0.020366598778)
+    arc 34 38 (-0.00149720682785 0.0152013960286 0)
+    arc 35 39 (-0.00149720682785 0.0152013960286 0.020366598778)
+    arc 36 40 (-0.0026605088466 0.00877052227823 0)
+    arc 37 41 (-0.0026605088466 0.00877052227823 0.020366598778)
+    arc 38 42 (-0.00443408366478 0.0146172149043 0)
+    arc 39 43 (-0.00443408366478 0.0146172149043 0.020366598778)
+    arc 40 44 (-0.00432043193064 0.00808295962432 0)
+    arc 41 45 (-0.00432043193064 0.00808295962432 0.020366598778)
+    arc 42 46 (-0.00720056115315 0.0134713024086 0)
+    arc 43 47 (-0.00720056115315 0.0134713024086 0.020366598778)
+    arc 44 48 (-0.0058143232385 0.00708477336503 0)
+    arc 45 49 (-0.0058143232385 0.00708477336503 0.020366598778)
+    arc 46 50 (-0.00969032511451 0.0118076953161 0)
+    arc 47 51 (-0.00969032511451 0.0118076953161 0.020366598778)
+    arc 48 52 (-0.00708477336503 0.0058143232385 0)
+    arc 49 53 (-0.00708477336503 0.0058143232385 0.020366598778)
+    arc 50 54 (-0.0118076953161 0.00969032511451 0)
+    arc 51 55 (-0.0118076953161 0.00969032511451 0.020366598778)
+    arc 52 56 (-0.00808295962432 0.00432043193064 0)
+    arc 53 57 (-0.00808295962432 0.00432043193064 0.020366598778)
+    arc 54 58 (-0.0134713024086 0.00720056115315 0)
+    arc 55 59 (-0.0134713024086 0.00720056115315 0.020366598778)
+    arc 56 60 (-0.00877052227823 0.0026605088466 0)
+    arc 57 61 (-0.00877052227823 0.0026605088466 0.020366598778)
+    arc 58 62 (-0.0146172149043 0.00443408366478 0)
+    arc 59 63 (-0.0146172149043 0.00443408366478 0.020366598778)
+    arc 60 64 (-0.00912103867954 0.000898343899623 0)
+    arc 61 65 (-0.00912103867954 0.000898343899623 0.020366598778)
+    arc 62 66 (-0.0152013960286 0.00149720682785 0)
+    arc 63 67 (-0.0152013960286 0.00149720682785 0.020366598778)
+    arc 64 68 (-0.00912103867954 -0.000898343899623 0)
+    arc 65 69 (-0.00912103867954 -0.000898343899623 0.020366598778)
+    arc 66 70 (-0.0152013960286 -0.00149720682785 0)
+    arc 67 71 (-0.0152013960286 -0.00149720682785 0.020366598778)
+    arc 68 72 (-0.00877052227823 -0.0026605088466 0)
+    arc 69 73 (-0.00877052227823 -0.0026605088466 0.020366598778)
+    arc 70 74 (-0.0146172149043 -0.00443408366478 0)
+    arc 71 75 (-0.0146172149043 -0.00443408366478 0.020366598778)
+    arc 72 76 (-0.00808295962432 -0.00432043193064 0)
+    arc 73 77 (-0.00808295962432 -0.00432043193064 0.020366598778)
+    arc 74 78 (-0.0134713024086 -0.00720056115315 0)
+    arc 75 79 (-0.0134713024086 -0.00720056115315 0.020366598778)
+    arc 76 80 (-0.00708477336503 -0.0058143232385 0)
+    arc 77 81 (-0.00708477336503 -0.0058143232385 0.020366598778)
+    arc 78 82 (-0.0118076953161 -0.00969032511451 0)
+    arc 79 83 (-0.0118076953161 -0.00969032511451 0.020366598778)
+    arc 80 84 (-0.0058143232385 -0.00708477336503 0)
+    arc 81 85 (-0.0058143232385 -0.00708477336503 0.020366598778)
+    arc 82 86 (-0.00969032511451 -0.0118076953161 0)
+    arc 83 87 (-0.00969032511451 -0.0118076953161 0.020366598778)
+    arc 84 88 (-0.00432043193064 -0.00808295962432 0)
+    arc 85 89 (-0.00432043193064 -0.00808295962432 0.020366598778)
+    arc 86 90 (-0.00720056115315 -0.0134713024086 0)
+    arc 87 91 (-0.00720056115315 -0.0134713024086 0.020366598778)
+    arc 88 92 (-0.0026605088466 -0.00877052227823 0)
+    arc 89 93 (-0.0026605088466 -0.00877052227823 0.020366598778)
+    arc 90 94 (-0.00443408366478 -0.0146172149043 0)
+    arc 91 95 (-0.00443408366478 -0.0146172149043 0.020366598778)
+    arc 92 96 (-0.000898343899623 -0.00912103867954 0)
+    arc 93 97 (-0.000898343899623 -0.00912103867954 0.020366598778)
+    arc 94 98 (-0.00149720682785 -0.0152013960286 0)
+    arc 95 99 (-0.00149720682785 -0.0152013960286 0.020366598778)
+    arc 96 100 (0.000898343899623 -0.00912103867954 0)
+    arc 97 101 (0.000898343899623 -0.00912103867954 0.020366598778)
+    arc 98 102 (0.00149720682785 -0.0152013960286 0)
+    arc 99 103 (0.00149720682785 -0.0152013960286 0.020366598778)
+    arc 100 104 (0.0026605088466 -0.00877052227823 0)
+    arc 101 105 (0.0026605088466 -0.00877052227823 0.020366598778)
+    arc 102 106 (0.00443408366478 -0.0146172149043 0)
+    arc 103 107 (0.00443408366478 -0.0146172149043 0.020366598778)
+    arc 104 108 (0.00432043193064 -0.00808295962432 0)
+    arc 105 109 (0.00432043193064 -0.00808295962432 0.020366598778)
+    arc 106 110 (0.00720056115315 -0.0134713024086 0)
+    arc 107 111 (0.00720056115315 -0.0134713024086 0.020366598778)
+    arc 108 112 (0.0058143232385 -0.00708477336503 0)
+    arc 109 113 (0.0058143232385 -0.00708477336503 0.020366598778)
+    arc 110 114 (0.00969032511451 -0.0118076953161 0)
+    arc 111 115 (0.00969032511451 -0.0118076953161 0.020366598778)
+    arc 112 116 (0.00708477336503 -0.0058143232385 0)
+    arc 113 117 (0.00708477336503 -0.0058143232385 0.020366598778)
+    arc 114 118 (0.0118076953161 -0.00969032511451 0)
+    arc 115 119 (0.0118076953161 -0.00969032511451 0.020366598778)
+    arc 116 120 (0.00808295962432 -0.00432043193064 0)
+    arc 117 121 (0.00808295962432 -0.00432043193064 0.020366598778)
+    arc 118 122 (0.0134713024086 -0.00720056115315 0)
+    arc 119 123 (0.0134713024086 -0.00720056115315 0.020366598778)
+    arc 120 124 (0.00877052227823 -0.0026605088466 0)
+    arc 121 125 (0.00877052227823 -0.0026605088466 0.020366598778)
+    arc 122 126 (0.0146172149043 -0.00443408366478 0)
+    arc 123 127 (0.0146172149043 -0.00443408366478 0.020366598778)
+    arc 124 0 (0.00912103867954 -0.000898343899623 0)
+    arc 125 1 (0.00912103867954 -0.000898343899623 0.020366598778)
+    arc 126 2 (0.0152013960286 -0.00149720682785 0)
+    arc 127 3 (0.0152013960286 -0.00149720682785 0.020366598778)
+);
+
+patches
+(
+    patch topSurface
+    (
+        (1 3 7 5)
+        (5 7 11 9)
+        (9 11 15 13)
+        (13 15 19 17)
+        (17 19 23 21)
+        (21 23 27 25)
+        (25 27 31 29)
+        (29 31 35 33)
+        (33 35 39 37)
+        (37 39 43 41)
+        (41 43 47 45)
+        (45 47 51 49)
+        (49 51 55 53)
+        (53 55 59 57)
+        (57 59 63 61)
+        (61 63 67 65)
+        (65 67 71 69)
+        (69 71 75 73)
+        (73 75 79 77)
+        (77 79 83 81)
+        (81 83 87 85)
+        (85 87 91 89)
+        (89 91 95 93)
+        (93 95 99 97)
+        (97 99 103 101)
+        (101 103 107 105)
+        (105 107 111 109)
+        (109 111 115 113)
+        (113 115 119 117)
+        (117 119 123 121)
+        (121 123 127 125)
+        (125 127 3 1)
+    )
+    wall bottomWall
+    (
+        (0 4 6 2)
+        (4 8 10 6)
+        (8 12 14 10)
+        (12 16 18 14)
+        (16 20 22 18)
+        (20 24 26 22)
+        (24 28 30 26)
+        (28 32 34 30)
+        (32 36 38 34)
+        (36 40 42 38)
+        (40 44 46 42)
+        (44 48 50 46)
+        (48 52 54 50)
+        (52 56 58 54)
+        (56 60 62 58)
+        (60 64 66 62)
+        (64 68 70 66)
+        (68 72 74 70)
+        (72 76 78 74)
+        (76 80 82 78)
+        (80 84 86 82)
+        (84 88 90 86)
+        (88 92 94 90)
+        (92 96 98 94)
+        (96 100 102 98)
+        (100 104 106 102)
+        (104 108 110 106)
+        (108 112 114 110)
+        (112 116 118 114)
+        (116 120 122 118)
+        (120 124 126 122)
+        (124 0 2 126)
+    )
+    wall innerWall
+    (
+        (0 1 5 4)
+        (4 5 9 8)
+        (8 9 13 12)
+        (12 13 17 16)
+        (16 17 21 20)
+        (20 21 25 24)
+        (24 25 29 28)
+        (28 29 33 32)
+        (32 33 37 36)
+        (36 37 41 40)
+        (40 41 45 44)
+        (44 45 49 48)
+        (48 49 53 52)
+        (52 53 57 56)
+        (56 57 61 60)
+        (60 61 65 64)
+        (64 65 69 68)
+        (68 69 73 72)
+        (72 73 77 76)
+        (76 77 81 80)
+        (80 81 85 84)
+        (84 85 89 88)
+        (88 89 93 92)
+        (92 93 97 96)
+        (96 97 101 100)
+        (100 101 105 104)
+        (104 105 109 108)
+        (108 109 113 112)
+        (112 113 117 116)
+        (116 117 121 120)
+        (120 121 125 124)
+        (124 125 1 0)
+    )
+    wall outerWall
+    (
+        (2 6 7 3)
+        (6 10 11 7)
+        (10 14 15 11)
+        (14 18 19 15)
+        (18 22 23 19)
+        (22 26 27 23)
+        (26 30 31 27)
+        (30 34 35 31)
+        (34 38 39 35)
+        (38 42 43 39)
+        (42 46 47 43)
+        (46 50 51 47)
+        (50 54 55 51)
+        (54 58 59 55)
+        (58 62 63 59)
+        (62 66 67 63)
+        (66 70 71 67)
+        (70 74 75 71)
+        (74 78 79 75)
+        (78 82 83 79)
+        (82 86 87 83)
+        (86 90 91 87)
+        (90 94 95 91)
+        (94 98 99 95)
+        (98 102 103 99)
+        (102 106 107 103)
+        (106 110 111 107)
+        (110 114 115 111)
+        (114 118 119 115)
+        (118 122 123 119)
+        (122 126 127 123)
+        (126 2 3 127)
+    )
+);
+
+mergePatchPairs
+(
+);
+
+// ************************************************************************* //
+
+
+==============================================================================
+ARCHIVO: system/controlDict
+==============================================================================
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+
+application         laplacianFoam;
+startFrom           startTime;
+startTime           0;
+stopAt              endTime;
+endTime             150;
+deltaT              0.1;
+writeControl        adjustableRunTime;
+writeInterval       1;
+purgeWrite          0;
+writeFormat         binary;
+writePrecision      8;
+writeCompression    off;
+timeFormat          general;
+timePrecision       8;
+runTimeModifiable   yes;
+
+libs                ("libthermoTools.so");
+
+functions
+{
+    temperatureExtrema
+    {
+        type            fieldMinMax;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        location        yes;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    temperatureAverage
+    {
+        type            volFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       volAverage;
+        regionType      all;
+        writeFields     false;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    temperatureProbes
+    {
+        type                probes;
+        libs                ("libsampling.so");
+        probeLocations
+        (
+            (0.0094676161 0.0002324169 0.0099287169)
+            (0.0122162788 0.0002998928 0.0099287169)
+            (0.0149649416 0.0003673687 0.0099287169)
+            (0.0122162788 0.0002998928 0.0002545825)
+            (0.0122162788 0.0002998928 0.0201120163)
+        );
+        fields              (T);
+        interpolationScheme cell;
+        includeOutOfBounds  false;
+        executeControl      adjustableRunTime;
+        executeInterval     1;
+        writeControl        adjustableRunTime;
+        writeInterval       1;
+    }
+
+    innerWallTAverage
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       areaAverage;
+        writeFields     false;
+        regionType      patch;
+        name            innerWall;
+        writeArea       yes;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    innerWallTMin
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       min;
+        writeFields     false;
+        regionType      patch;
+        name            innerWall;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    innerWallTMax
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       max;
+        writeFields     false;
+        regionType      patch;
+        name            innerWall;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    outerWallTAverage
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       areaAverage;
+        writeFields     false;
+        regionType      patch;
+        name            outerWall;
+        writeArea       yes;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    outerWallTMin
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       min;
+        writeFields     false;
+        regionType      patch;
+        name            outerWall;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    outerWallTMax
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       max;
+        writeFields     false;
+        regionType      patch;
+        name            outerWall;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    topSurfaceTAverage
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       areaAverage;
+        writeFields     false;
+        regionType      patch;
+        name            topSurface;
+        writeArea       yes;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    topSurfaceTMin
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       min;
+        writeFields     false;
+        regionType      patch;
+        name            topSurface;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    topSurfaceTMax
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       max;
+        writeFields     false;
+        regionType      patch;
+        name            topSurface;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    bottomWallTAverage
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       areaAverage;
+        writeFields     false;
+        regionType      patch;
+        name            bottomWall;
+        writeArea       yes;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    bottomWallTMin
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       min;
+        writeFields     false;
+        regionType      patch;
+        name            bottomWall;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    bottomWallTMax
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       max;
+        writeFields     false;
+        regionType      patch;
+        name            bottomWall;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+}
+
+// ************************************************************************* //
+
+
+==============================================================================
+ARCHIVO: system/decomposeParDict
+==============================================================================
+/*--------------------------------*- C++ -*----------------------------------*\
+| OpenFOAM: The Open Source CFD Toolbox                                   |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      decomposeParDict;
+}
+
+numberOfSubdomains  6;
+
+method              scotch;
+
+// ************************************************************************* //
+
+
+==============================================================================
+ARCHIVO: system/fvSchemes
+==============================================================================
+/*--------------------------------*- C++ -*----------------------------------*\
+| OpenFOAM: The Open Source CFD Toolbox                                   |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSchemes;
+}
+
+ddtSchemes
+{
+    default         Euler;
+}
+
+gradSchemes
+{
+    default         Gauss linear;
+}
+
+divSchemes
+{
+    default         none;
+}
+
+laplacianSchemes
+{
+    default         Gauss linear corrected;
+}
+
+interpolationSchemes
+{
+    default         linear;
+}
+
+snGradSchemes
+{
+    default         corrected;
+}
+
+// ************************************************************************* //
+
+
+==============================================================================
+ARCHIVO: system/fvSolution
+==============================================================================
+/*--------------------------------*- C++ -*----------------------------------*\
+| OpenFOAM: The Open Source CFD Toolbox                                   |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSolution;
+}
+
+solvers
+{
+    T
+    {
+        solver          PCG;
+        preconditioner  DIC;
+        tolerance       1e-10;
+        relTol          0.01;
+    }
+}
+
+// ************************************************************************* //
+
+
+==============================================================================
+ARCHIVO: createMesh.py
+==============================================================================
+#!/usr/bin/env python3
+"""Adapt the existing annular blockMesh topology to the green compact."""
+
+from pathlib import Path
+import re
+
+
+CASE_DIR = Path(__file__).resolve().parent
+SOURCE = CASE_DIR.parent / "caso_llenado_buje" / "system" / "blockMeshDict"
+TARGET = CASE_DIR / "system" / "blockMeshDict"
+
+GREEN_OUTER_RADIUS = 0.015 / (1.0 - 0.018)
+SOURCE_OUTER_RADIUS = 0.015272285
+GREEN_HEIGHT = 0.020 / (1.0 - 0.018)
+SOURCE_HEIGHT = 0.043263
+RADIAL_CELLS = 15
+TANGENTIAL_CELLS = 6
+AXIAL_CELLS = 52
+
+NUMBER = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?"
+TRIPLE = re.compile(
+    rf"\(\s*({NUMBER})\s+({NUMBER})\s+({NUMBER})\s*\)"
+)
+
+
+def adapt_points(match, radial_scale):
+    def replace_point(point):
+        x, y, z = (float(value) for value in point.groups())
+        if abs(z) < 1e-12:
+            z = 0.0
+        elif abs(z - SOURCE_HEIGHT) < 1e-9:
+            z = GREEN_HEIGHT
+        else:
+            raise ValueError(f"Unexpected axial coordinate in source mesh: {z}")
+        return f"({x * radial_scale:.12g} {y * radial_scale:.12g} {z:.12g})"
+
+    body = TRIPLE.sub(replace_point, match.group("body"))
+    return match.group("head") + body + match.group("tail")
+
+
+def main() -> None:
+    if not SOURCE.is_file():
+        raise FileNotFoundError(f"Could not find source mesh dictionary: {SOURCE}")
+
+    text = SOURCE.read_text(encoding="utf-8")
+    radial_scale = GREEN_OUTER_RADIUS / SOURCE_OUTER_RADIUS
+
+    for section in ("vertices", "edges"):
+        pattern = re.compile(
+            rf"(?P<head>\b{section}\s*\()"
+            rf"(?P<body>.*?)"
+            rf"(?P<tail>\)\s*;)",
+            re.DOTALL,
+        )
+        text, count = pattern.subn(
+            lambda match: adapt_points(match, radial_scale),
+            text,
+            count=1,
+        )
+        if count != 1:
+            raise ValueError(f"Could not transform the {section} section")
+
+    text, block_count = re.subn(
+        r"(\bhex\s+\([^)]*\)\s*\(\s*)\d+\s+\d+\s+\d+"
+        r"(\s*\)\s*simpleGrading)",
+        rf"\g<1>{RADIAL_CELLS} {TANGENTIAL_CELLS} {AXIAL_CELLS}\g<2>",
+        text,
+    )
+    if block_count != 32:
+        raise ValueError(f"Expected 32 annular blocks, found {block_count}")
+
+    text, patch_count = re.subn(r"\bpatch\s+inlet\b", "patch topSurface", text)
+    if patch_count != 1:
+        raise ValueError("Could not rename the top inlet patch")
+
+    TARGET.parent.mkdir(parents=True, exist_ok=True)
+    TARGET.write_text(text, encoding="utf-8")
+    print(
+        "Generated thermal mesh dictionary: "
+        f"Rout={GREEN_OUTER_RADIUS * 1000:.5f} mm, "
+        f"height={GREEN_HEIGHT * 1000:.5f} mm, "
+        f"axial cells/block={AXIAL_CELLS}"
+    )
+
+
+if __name__ == "__main__":
+    main()
+
+
+==============================================================================
+ARCHIVO: create_initial_fields.py
+==============================================================================
+#!/usr/bin/env python3
+"""Write initial diffusivity and temperature gradients for the VTK series."""
+from pathlib import Path
+
+patches = ('topSurface', 'bottomWall', 'innerWall', 'outerWall')
+fields = [('DT', '[0 2 -1 0 0 0 0]', '1.0151273885e-05')]
+fields += [(name, '[0 -1 0 1 0 0 0]', '0') for name in ('gradTx', 'gradTy', 'gradTz')]
+for name, dimensions, value in fields:
+    boundary = '\n'.join('    {} {{ type zeroGradient; }}'.format(p) for p in patches)
+    Path('0', name).write_text('''FoamFile
+{{
+    version 2.0;
+    format ascii;
+    class volScalarField;
+    object {name};
+}}
+dimensions {dimensions};
+internalField uniform {value};
+boundaryField
+{{
+{boundary}
+}}
+'''.format(name=name, dimensions=dimensions, value=value, boundary=boundary))
+
+
+==============================================================================
+ARCHIVO: compress_vtk.py
+==============================================================================
+#!/usr/bin/env python3
+"""Compress inline VTK XML arrays without changing mesh or field values."""
+import base64
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import struct
+import xml.etree.ElementTree as ET
+import zlib
+
+BLOCK = 32768
+
+
+def compress(path):
+    tree = ET.parse(str(path))
+    root = tree.getroot()
+    piece = root.find('./UnstructuredGrid/Piece')
+    if piece is None or int(piece.get('NumberOfCells', '0')) != 149760:
+        raise ValueError('Unexpected mesh in {}'.format(path))
+    cell_data = piece.find('CellData')
+    names = {array.get('Name') for array in cell_data.findall('DataArray')} if cell_data is not None else set()
+    if not {'T', 'DT', 'gradTx', 'gradTy', 'gradTz'}.issubset(names):
+        raise ValueError('Missing fields in {}: {}'.format(path, names))
+    if root.get('compressor'):
+        raise ValueError('File is already compressed: {}'.format(path))
+    if root.get('header_type') != 'UInt64' or root.get('byte_order') != 'LittleEndian':
+        raise ValueError('Unexpected VTK format: {}'.format(path))
+    root.set('compressor', 'vtkZLibDataCompressor')
+    for array in root.iter('DataArray'):
+        if array.get('format') != 'binary':
+            continue
+        raw = base64.b64decode(''.join((array.text or '').split()))
+        length = struct.unpack('<Q', raw[:8])[0]
+        data = raw[8:]
+        if len(data) != length:
+            raise ValueError('Incorrect array size in {}'.format(path))
+        blocks = [zlib.compress(data[i:i + BLOCK], 6) for i in range(0, len(data), BLOCK)]
+        header = struct.pack('<' + 'Q' * (3 + len(blocks)), len(blocks), BLOCK,
+                             len(data) % BLOCK or (BLOCK if data else 0),
+                             *[len(block) for block in blocks])
+        array.text = '\n' + base64.b64encode(header).decode('ascii') + base64.b64encode(b''.join(blocks)).decode('ascii') + '\n'
+    tmp = path.with_suffix('.tmp')
+    tree.write(str(tmp), encoding='utf-8', xml_declaration=True)
+    tmp.replace(path)
+
+
+if __name__ == '__main__':
+    paths = sorted(Path('VTK').glob('*/internal.vtu'))
+    if len(paths) != 151:
+        raise SystemExit('Se esperaban 151 volúmenes VTK; encontrados {}'.format(len(paths)))
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(compress, paths))
+    print('Volumenes comprimidos:', len(paths))
+
+
+==============================================================================
+ARCHIVO: Allrun
+==============================================================================
+#!/usr/bin/env bash
+set -eo pipefail
+
+if [[ -z "${WM_PROJECT_DIR:-}" ]]; then
+    if [[ -f /usr/lib/openfoam/openfoam2412/etc/bashrc ]]; then
+        source /usr/lib/openfoam/openfoam2412/etc/bashrc
+    else
+        echo "OpenFOAM v2412 is not loaded; source its etc/bashrc first." >&2
+        exit 1
+    fi
+fi
+
+cd "$(dirname "$0")"
+source "$WM_PROJECT_DIR/bin/tools/RunFunctions"
+
+python3 createMesh.py
+runApplication blockMesh
+runApplication checkMesh -allGeometry -allTopology
+runApplication laplacianFoam
+
+
+==============================================================================
+ARCHIVO: run_sinterizado.slurm
+==============================================================================
+#!/usr/bin/env bash
+#SBATCH --job-name=tpm-sinter
+#SBATCH --partition=hpc-long
+#SBATCH --nodes=1
+#SBATCH --ntasks=6
+#SBATCH --cpus-per-task=1
+#SBATCH --time=02:00:00
+#SBATCH --mem=8G
+#SBATCH --export=ALL
+#SBATCH --output=slurm-%x-%j.out
+#SBATCH --error=slurm-%x-%j.err
+
+set -eo pipefail
+
+cd "${SLURM_SUBMIT_DIR:?Slurm no indicó el directorio de envío}"
+if [[ ! -f system/controlDict || ! -f 0/T || ! -f createMesh.py ]]; then
+    echo "Envía el trabajo desde el directorio caso_sinterizado_buje." >&2
+    exit 1
+fi
+
+# El caso fue preparado para OpenFOAM v2412.
+if [[ -n "${OPENFOAM_BASHRC:-}" ]]; then
+    source "$OPENFOAM_BASHRC" || echo "Aviso: bashrc terminó con advertencias." >&2
+elif type module >/dev/null 2>&1; then
+    if module is-loaded openfoam/2506; then
+        module unload openfoam/2506
+    fi
+    module load "${OPENFOAM_MODULE:-openfoam/2412}"
+    source "$WM_PROJECT_DIR/etc/bashrc" || echo "Aviso: bashrc terminó con advertencias." >&2
+elif [[ -z "${WM_PROJECT_DIR:-}" ]]; then
+    echo "Carga OpenFOAM v2412 o define OPENFOAM_BASHRC." >&2
+    exit 1
+fi
+
+if [[ "${WM_PROJECT_VERSION:-}" != v2412 && "${WM_PROJECT_VERSION:-}" != 2412 ]]; then
+    echo "Se requiere OpenFOAM v2412; versión encontrada: ${WM_PROJECT_VERSION:-desconocida}." >&2
+    exit 1
+fi
+if [[ "${SLURM_NTASKS:-0}" -ne 6 ]]; then
+    echo "system/decomposeParDict requiere 6 tareas de Slurm." >&2
+    exit 1
+fi
+
+mkdir -p logs
+archive="logs/anterior-${SLURM_JOB_ID:?Slurm no indicó el ID del trabajo}"
+mkdir -p "$archive"
+# Conservar los resultados anteriores y mantener los campos iniciales de 0/.
+old_times=$(foamListTimes -noZero)
+while IFS= read -r time_dir; do
+    [[ -n "$time_dir" && -d "$time_dir" ]] && mv -- "$time_dir" "$archive/"
+done <<< "$old_times"
+shopt -s nullglob
+for path in postProcessing VTK processor[0-9]*; do
+    [[ -e "$path" ]] && mv -- "$path" "$archive/"
+done
+shopt -u nullglob
+
+python3 createMesh.py > "logs/createMesh-${SLURM_JOB_ID}.log" 2>&1
+python3 create_initial_fields.py
+blockMesh > "logs/blockMesh-${SLURM_JOB_ID}.log" 2>&1
+checkMesh -allGeometry -allTopology > "logs/checkMesh-${SLURM_JOB_ID}.log" 2>&1
+decomposePar -force > "logs/decomposePar-${SLURM_JOB_ID}.log" 2>&1
+mpirun -np "$SLURM_NTASKS" laplacianFoam -parallel \
+    > "logs/laplacianFoam-${SLURM_JOB_ID}.log" 2>&1
+reconstructPar -noZero -fields '(T DT gradTx gradTy gradTz)' > "logs/reconstructPar-${SLURM_JOB_ID}.log" 2>&1
+foamToVTK -time ':150' -fields '(T DT gradTx gradTy gradTz)' -no-boundary -no-point-data > "logs/foamToVTK-${SLURM_JOB_ID}.log" 2>&1
+python3 compress_vtk.py > "logs/compressVTK-${SLURM_JOB_ID}.log" 2>&1
+
+# Solo borrar los campos temporales después de verificar toda la serie VTK.
+python3 - <<'PY'
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+vtk = Path('VTK')
+series_files = list(vtk.glob('*.vtm.series'))
+if len(series_files) != 1:
+    raise SystemExit('No se encontró una única serie VTK; se conservan los campos.')
+series = json.loads(series_files[0].read_text())['files']
+times = [0.0] + [float(t) for t in subprocess.check_output(['foamListTimes', '-noZero'], universal_newlines=True).split() if float(t) <= 150]
+if sorted(times) != list(range(151)) or sorted(item['time'] for item in series) != sorted(times):
+    raise SystemExit('La serie VTK está incompleta; se conservan los campos.')
+size = sum(p.stat().st_size for p in vtk.rglob('*') if p.is_file())
+if size >= 1000000000:
+    raise SystemExit('La serie VTK supera 1 GB; se conservan los campos.')
+for item in series:
+    vtm = vtk / item['name']
+    if not vtm.is_file() or not (vtk / vtm.stem / 'internal.vtu').is_file():
+        raise SystemExit(f'Falta el volumen VTK de {item["time"]}; se conservan los campos.')
+for time_dir in subprocess.check_output(['foamListTimes', '-noZero'], universal_newlines=True).split():
+    shutil.rmtree(time_dir)
+for processor in Path('.').glob('processor[0-9]*'):
+    if processor.is_dir() and processor.name[9:].isdigit():
+        shutil.rmtree(processor)
+PY
+

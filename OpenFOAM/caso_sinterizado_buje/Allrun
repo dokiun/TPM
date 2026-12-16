@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -eo pipefail
 
 if [[ -z "${WM_PROJECT_DIR:-}" ]]; then
     if [[ -f /usr/lib/openfoam/openfoam2412/etc/bashrc ]]; then

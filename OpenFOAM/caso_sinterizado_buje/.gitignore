@@ -4,6 +4,7 @@
 /system/blockMeshDict
 /log.*
 /postProcessing/
+/VTK/
 /__pycache__/
 /*.foam
 !/caso_sinterizado_buje.foam

@@ -13,7 +13,9 @@ GREEN_OUTER_RADIUS = 0.015 / (1.0 - 0.018)
 SOURCE_OUTER_RADIUS = 0.015272285
 GREEN_HEIGHT = 0.020 / (1.0 - 0.018)
 SOURCE_HEIGHT = 0.043263
-AXIAL_CELLS = 40
+RADIAL_CELLS = 15
+TANGENTIAL_CELLS = 6
+AXIAL_CELLS = 52
 
 NUMBER = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?"
 TRIPLE = re.compile(
@@ -21,8 +23,8 @@ TRIPLE = re.compile(
 )
 
 
-def adapt_points(match: re.Match[str], radial_scale: float) -> str:
-    def replace_point(point: re.Match[str]) -> str:
+def adapt_points(match, radial_scale):
+    def replace_point(point):
         x, y, z = (float(value) for value in point.groups())
         if abs(z) < 1e-12:
             z = 0.0
@@ -59,9 +61,9 @@ def main() -> None:
             raise ValueError(f"Could not transform the {section} section")
 
     text, block_count = re.subn(
-        r"(\bhex\s+\([^)]*\)\s*\(\s*\d+\s+\d+\s+)\d+"
+        r"(\bhex\s+\([^)]*\)\s*\(\s*)\d+\s+\d+\s+\d+"
         r"(\s*\)\s*simpleGrading)",
-        rf"\g<1>{AXIAL_CELLS}\g<2>",
+        rf"\g<1>{RADIAL_CELLS} {TANGENTIAL_CELLS} {AXIAL_CELLS}\g<2>",
         text,
     )
     if block_count != 32:

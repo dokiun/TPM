@@ -17,29 +17,22 @@ application         laplacianFoam;
 startFrom           startTime;
 startTime           0;
 stopAt              endTime;
-endTime             600;
+endTime             150;
 deltaT              0.1;
 writeControl        adjustableRunTime;
-writeInterval       75;
-purgeWrite          8;
-writeFormat         ascii;
+writeInterval       1;
+purgeWrite          0;
+writeFormat         binary;
 writePrecision      8;
 writeCompression    off;
 timeFormat          general;
 timePrecision       8;
 runTimeModifiable   yes;
 
+libs                ("libthermoTools.so");
+
 functions
 {
-    loadIncidentRadiation
-    {
-        type            readFields;
-        libs            ("libfieldFunctionObjects.so");
-        fields          (qr);
-        readOnStart     true;
-        executeControl  none;
-    }
-
     temperatureExtrema
     {
         type            fieldMinMax;
@@ -59,6 +52,7 @@ functions
         fields          (T);
         operation       volAverage;
         regionType      all;
+        writeFields     false;
         executeControl  adjustableRunTime;
         executeInterval 1;
         writeControl    adjustableRunTime;
@@ -92,6 +86,7 @@ functions
         libs            ("libfieldFunctionObjects.so");
         fields          (T);
         operation       areaAverage;
+        writeFields     false;
         regionType      patch;
         name            innerWall;
         writeArea       yes;
@@ -107,6 +102,7 @@ functions
         libs            ("libfieldFunctionObjects.so");
         fields          (T);
         operation       min;
+        writeFields     false;
         regionType      patch;
         name            innerWall;
         executeControl  adjustableRunTime;
@@ -121,6 +117,7 @@ functions
         libs            ("libfieldFunctionObjects.so");
         fields          (T);
         operation       max;
+        writeFields     false;
         regionType      patch;
         name            innerWall;
         executeControl  adjustableRunTime;
@@ -135,6 +132,7 @@ functions
         libs            ("libfieldFunctionObjects.so");
         fields          (T);
         operation       areaAverage;
+        writeFields     false;
         regionType      patch;
         name            outerWall;
         writeArea       yes;
@@ -150,6 +148,7 @@ functions
         libs            ("libfieldFunctionObjects.so");
         fields          (T);
         operation       min;
+        writeFields     false;
         regionType      patch;
         name            outerWall;
         executeControl  adjustableRunTime;
@@ -164,6 +163,7 @@ functions
         libs            ("libfieldFunctionObjects.so");
         fields          (T);
         operation       max;
+        writeFields     false;
         regionType      patch;
         name            outerWall;
         executeControl  adjustableRunTime;
@@ -178,6 +178,7 @@ functions
         libs            ("libfieldFunctionObjects.so");
         fields          (T);
         operation       areaAverage;
+        writeFields     false;
         regionType      patch;
         name            topSurface;
         writeArea       yes;
@@ -193,6 +194,7 @@ functions
         libs            ("libfieldFunctionObjects.so");
         fields          (T);
         operation       min;
+        writeFields     false;
         regionType      patch;
         name            topSurface;
         executeControl  adjustableRunTime;
@@ -207,6 +209,7 @@ functions
         libs            ("libfieldFunctionObjects.so");
         fields          (T);
         operation       max;
+        writeFields     false;
         regionType      patch;
         name            topSurface;
         executeControl  adjustableRunTime;
@@ -221,6 +224,7 @@ functions
         libs            ("libfieldFunctionObjects.so");
         fields          (T);
         operation       areaAverage;
+        writeFields     false;
         regionType      patch;
         name            bottomWall;
         writeArea       yes;
@@ -236,6 +240,7 @@ functions
         libs            ("libfieldFunctionObjects.so");
         fields          (T);
         operation       min;
+        writeFields     false;
         regionType      patch;
         name            bottomWall;
         executeControl  adjustableRunTime;
@@ -250,6 +255,7 @@ functions
         libs            ("libfieldFunctionObjects.so");
         fields          (T);
         operation       max;
+        writeFields     false;
         regionType      patch;
         name            bottomWall;
         executeControl  adjustableRunTime;

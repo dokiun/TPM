@@ -15,7 +15,7 @@ y reduce la altura de la cavidad de polvo a la altura verde de la pieza:
 - Radio exterior: 15.27495 mm.
 - Radio interior: 9.16497 mm.
 - Altura: 20.36660 mm.
-- Malla: 10 × 128 × 40 = 51 200 celdas.
+- Malla: 15 × 192 × 52 = 149 760 celdas.
 
 Las caras superior, inferior, interior y exterior se consideran expuestas al
 horno. Si la pieza está apoyada sobre una bandeja, la condición de la cara de
@@ -33,13 +33,13 @@ inicio del cálculo.
 - Difusividad para `laplacianFoam`: `alpha = k/(rho*cp) =
   1.0151273885e-5 m2/s`.
 - Convección: `h = 25 W/(m2 K)`.
-- Radiación: emisividad `0.65` y campo de irradiación del horno
-  `qr = sigma*T_horno^4 = 213600.9863 W/m2`.
+- Radiación: emisividad `0.65` y temperatura ambiente del horno de 1393.15 K.
 
 El caso mantiene constante `D`; no simula densificación, contracción durante el
-ciclo ni cinética metalúrgica. `qr` se carga como campo de radiación incidente
-mediante el function object `readFields`; `externalWallHeatFluxTemperature`
-combina ese campo con la emisividad y la condición convectiva.
+ciclo ni cinética metalúrgica. `externalWallHeatFluxTemperature` combina la
+convección con el intercambio radiativo respecto al horno usando `Ta` y la
+emisividad. El archivo `0/qr` existe, pero el campo no está activado en las
+condiciones de contorno y no participa en el cálculo actual.
 
 ## Ejecución
 
@@ -49,27 +49,32 @@ Desde esta carpeta en Linux con OpenFOAM v2412:
 bash ./Allrun
 ```
 
-El cálculo va de 0 a 600 s con paso temporal de 0.1 s y guarda campos cada
-75 s, conservando como máximo ocho tiempos de campo repartidos por el
-transitorio. Las funciones de postproceso dejan series temporales en
+El cálculo va de 0 a 150 s con paso temporal de 0.1 s y guarda campos cada
+1 s. Las funciones de postproceso dejan series temporales en
 `postProcessing/`: mínimos y máximos del volumen (`temperatureExtrema`),
 promedio volumétrico (`temperatureAverage`), temperatura en cinco puntos
 interiores (`temperatureProbes`) y promedio, mínimo y máximo de cada
 superficie. Los tres primeros probes recorren el espesor radial cerca de la
 altura media; los otros dos están cerca de las caras inferior y superior. Así
 se puede determinar el criterio de homogeneización y graficar las curvas sin
-guardar todos los campos del cálculo. Los campos conservados se pueden abrir
-con `paraFoam -case .`.
+guardar todos los campos del cálculo. Al finalizar la ejecución en Slurm, el
+script convierte el volumen completo entre 0 y 150 s a una serie VTK binaria
+comprimida en `VTK/`, con `T`, difusividad `DT` y gradientes `gradTx`,
+`gradTy`, `gradTz` como datos por celda. Abre el archivo `.vtm.series` en
+ParaView para animar los tiempos; si necesitas interpolación por punto, aplica
+el filtro Cell Data to Point Data.
+Tras comprobar que la serie está completa, el script elimina los directorios
+de tiempo y de procesador de esa ejecución para ahorrar espacio; conserva `0/`.
 
 ## Ejecución en Slurm (6 tareas)
 
 `run_sinterizado.slurm` genera y revisa la malla, la descompone en seis
-subdominios, corre `laplacianFoam` con `srun` y reconstruye los campos. El
+subdominios, corre `laplacianFoam` con `mpirun` y reconstruye la temperatura. El
 módulo debe ser el de OpenFOAM v2412 instalado en el clúster:
 
 ```bash
 cd OpenFOAM/caso_sinterizado_buje
-OPENFOAM_MODULE=openfoam/v2412 sbatch run_sinterizado.slurm
+sbatch run_sinterizado.slurm
 ```
 
 Sustituye el nombre de módulo de ejemplo por el real, o define
@@ -77,15 +82,11 @@ Sustituye el nombre de módulo de ejemplo por el real, o define
 de `#SBATCH` a las políticas del clúster. La curva de extremos se escribe a
 intervalos de 1 s; para obtener la diferencia global se comparan los extremos
 del volumen con los mínimos/máximos de las cuatro superficies.
-El job se detiene si ya existe `postProcessing`; archiva esa carpeta antes de
-repetir el cálculo para mantener separadas las series de cada ejecución.
+El script archiva los resultados anteriores en `logs/anterior-<job_id>` antes
+de comenzar la nueva ejecución.
 
-Como el entorno de desarrollo actual no tiene OpenFOAM, aún falta ejecutar
-`blockMesh`, `checkMesh` y `laplacianFoam` bajo v2412. En la primera ejecución
-hay que confirmar que `readFields` registra `qr` antes de evaluar las
-condiciones de contorno y que la irradiación produce flujo entrante. Después
-se debe revisar el balance de energía y repetir con paso temporal y malla
-refinados.
+Para validar el modelo se debe revisar el balance de energía y repetir con
+paso temporal y malla refinados.
 
 El criterio reportado para el tiempo de homogeneización debe ser conjunto:
 `Tmin >= 1388.15 K` (1115 °C) y `Tmax - Tmin < 5 K`. No usar solamente la

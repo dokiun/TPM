@@ -30,7 +30,7 @@ writeControl    adjustableRunTime;
 
 writeInterval   0.1;
 
-purgeWrite      8;
+purgeWrite          12;
 
 writeFormat     ascii;
 
@@ -59,7 +59,8 @@ functions
         fields          (alpha.particles);
         operation       volIntegrate;
         regionType      all;
-        scalingFactor   7850;
+        scaleFactor     7850;
+        writeFields     false;
         executeControl  adjustableRunTime;
         executeInterval 0.01;
         writeControl    adjustableRunTime;

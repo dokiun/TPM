@@ -22,13 +22,9 @@ boundaryField
         h               uniform 25;
         Ta              uniform 1393.15;
         emissivity      0.65;
-        qr              qr;
         kappaMethod     function;
-        kappa
-        {
-            type        constant;
-            value       32.5125;
-        }
+        kappaValue      constant 32.5125;
+        alphaValue      constant 1.0151273885e-5;
         value           uniform 298.15;
     }
 
@@ -39,13 +35,9 @@ boundaryField
         h               uniform 25;
         Ta              uniform 1393.15;
         emissivity      0.65;
-        qr              qr;
         kappaMethod     function;
-        kappa
-        {
-            type        constant;
-            value       32.5125;
-        }
+        kappaValue      constant 32.5125;
+        alphaValue      constant 1.0151273885e-5;
         value           uniform 298.15;
     }
 
@@ -56,13 +48,9 @@ boundaryField
         h               uniform 25;
         Ta              uniform 1393.15;
         emissivity      0.65;
-        qr              qr;
         kappaMethod     function;
-        kappa
-        {
-            type        constant;
-            value       32.5125;
-        }
+        kappaValue      constant 32.5125;
+        alphaValue      constant 1.0151273885e-5;
         value           uniform 298.15;
     }
 
@@ -73,13 +61,9 @@ boundaryField
         h               uniform 25;
         Ta              uniform 1393.15;
         emissivity      0.65;
-        qr              qr;
         kappaMethod     function;
-        kappa
-        {
-            type        constant;
-            value       32.5125;
-        }
+        kappaValue      constant 32.5125;
+        alphaValue      constant 1.0151273885e-5;
         value           uniform 298.15;
     }
 }
