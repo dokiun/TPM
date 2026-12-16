@@ -1,0 +1,362 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+% Codificación e idioma
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+% Matemáticas y unidades
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{xcolor}
+
+% Paquete para empaquetar/embeber videos en el PDF
+% Nota: Para reproducción directa en visores PDF (p. ej. Adobe Reader),
+% se recomienda convertir los .avi a .mp4 (H.264) si el visor lo requiere.
+\usepackage{media9}
+
+% Tema visual limpio y profesional
+\usetheme{Madrid}
+\usecolortheme{whale}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+% Datos de portada
+\title[Diseño y Modelación PM]{Diseño Mecánico de Herramental y Modelación Multifísica para Conformado y Sinterizado Pulvimetalúrgico}
+\subtitle{Teoría de Procesos de Manufactura}
+\author[Vargas, Tunjano, Barajas]{%
+  Julián Mateo Vargas Riveros \and
+  Iván Alejandro Tunjano Lopez \and
+  Jimena Catherine Barajas Fajardo
+}
+\institute[UNAL]{Universidad Nacional de Colombia}
+\date{\today}
+
+\begin{document}
+
+%----------------------------------------------------------------------
+% Diapositiva 1: Portada
+%----------------------------------------------------------------------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+%----------------------------------------------------------------------
+% Diapositiva 2: Enunciado y Requerimientos Industriales
+%----------------------------------------------------------------------
+\begin{frame}{Enunciado y Requerimientos de Producción}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \textbf{Objetivo del Proyecto}
+      \begin{itemize}
+        \item Fabricación mediante \textbf{Pulvimetalurgia (PM)} de un \textbf{buje cilíndrico autolubricado} de pared delgada para el sector automotriz.
+        \item Diseño mecánico integral del herramental: matriz, punzón superior, punzón inferior y mandril/núcleo.
+        \item Validación analítica y numérica multifísica (CFD granular, FEM y transferencia de calor).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{Criterios Industriales}
+        \begin{itemize}
+          \item \textbf{Cadencia:} $12\text{ piezas/min}$ ($720\text{ piezas/h}$) en prensa hidráulica de doble acción.
+          \item \textbf{Compactación:} Doble efecto para homogeneizar densidad verde.
+          \item \textbf{Seguridad estructural:} Matriz zunchada con $FS \ge 2.0$.
+          \item \textbf{Llenado:} Tiempo máximo de zapata alimentadora $\le 1.2\text{ s}$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------
+% Diapositiva 3: Geometría y Propiedades del Polvo FC-0208
+%----------------------------------------------------------------------
+\begin{frame}{Geometría de la Pieza y Polvo Metálico (FC-0208)}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Especificaciones Finales (Sinterizada)}
+      \begin{itemize}
+        \item Diámetro exterior ($D_{\text{ext}}$): $30.00 \pm 0.03\text{ mm}$
+        \item Diámetro interior ($D_{\text{int}}$): $18.00 \pm 0.03\text{ mm}$
+        \item Altura final ($H_f$): $20.00 \pm 0.05\text{ mm}$
+        \item Simplificación a problema \textbf{2D axilsimétrico} para FEM.
+      \end{itemize}
+      \vspace{0.5em}
+      \textbf{Contracción:} Volumétrica $\sim 5.56\%$ (lineal $\sim 1.8\%$).
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Mezcla FC-0208} (Fe + 2\% Cu + 0.8\% C + 0.75\% Estearato de Zn)
+      \vspace{0.4em}
+      \begin{tabular}{ll}
+        \toprule
+        Propiedad & Valor \\
+        \midrule
+        Densidad teórica ($\rho_t$) & $7.85\text{ g/cm}^3$ \\
+        Densidad aparente ($\rho_{ap}$) & $3.14\text{ g/cm}^3$ ($D_0=0.40$) \\
+        Densidad verde ($\rho_v$) & $6.67\text{ g/cm}^3$ ($D_v=0.85$) \\
+        Densidad sinterizada ($\rho_s$) & $7.06\text{ g/cm}^3$ ($D_s=0.90$) \\
+        Constante Heckel ($K, A$) & $0.45\text{ GPa}^{-1}$, $0.511$ \\
+        Coef. radial / fricción & $K_r = 0.40$, $\mu = 0.12$ \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------
+% Diapositiva 4: Materiales del Herramental
+%----------------------------------------------------------------------
+\begin{frame}{Materiales del Herramental y Zunchado}
+  \begin{table}
+    \centering
+    \begin{tabularx}{\textwidth}{lXX}
+      \toprule
+      \textbf{Propiedad} & \textbf{Matriz Interior (WC-12\%Co)} & \textbf{Zuncho y Punzones (AISI D2, 60 HRC)} \\
+      \midrule
+      Módulo de Elasticidad ($E$) & $580\text{ GPa}$ & $210\text{ GPa}$ \\
+      Coeficiente de Poisson ($\nu$) & $0.22$ & $0.30$ \\
+      Resistencia a compresión ($\sigma_{uc}$) & $4500\text{ MPa}$ & --- \\
+      Resistencia a tracción ($\sigma_{ut}$) & $1400\text{ MPa}$ & --- \\
+      Límite Elástico ($\sigma_y$) & --- & $1650\text{ MPa}$ \\
+      \bottomrule
+    \end{tabularx}
+  \end{table}
+  \vspace{0.5em}
+  \begin{alertblock}{Justificación del Zunchado}
+    El ajuste por interferencia entre la matriz de carburo de tungsteno y el anillo exterior de acero AISI D2 induce precompresión radial, evitando esfuerzos de tracción excesivos durante la compactación máxima y garantizando $FS \ge 2.0$.
+  \end{alertblock}
+\end{frame}
+
+%----------------------------------------------------------------------
+% Diapositiva 5: Modelos Analíticos
+%----------------------------------------------------------------------
+\begin{frame}{Modelos Analíticos de Validación}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{1. Llenado y Relación de Compresión}
+      \[
+        H_{\text{cav}} = H_v \left( \frac{\rho_v}{\rho_{ap}} \right)
+      \]
+      \[
+        m = \frac{\pi}{4} \left( D_{\text{ext},s}^2 - D_{\text{int},s}^2 \right) H_s \rho_s
+      \]
+      \vspace{0.5em}
+      \textbf{2. Ecuación de Heckel}
+      \[
+        \ln\left( \frac{1}{1 - D_v} \right) = K \cdot P_z + A
+      \]
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{3. Pérdida por Fricción (Janssen 1D)}
+      \[
+        P_z(z) = P_0 \exp\left( -\frac{4 \mu K_r z}{D_h} \right)
+      \]
+      donde $D_h = D_{\text{ext}} - D_{\text{int}}$.
+      \vspace{0.8em}
+      \begin{block}{Uso en el Proyecto}
+        Estos modelos permiten dimensionar la cavidad, estimar la fuerza de prensado ($\text{kN}$) y validar los campos de densidad y presión obtenidos numéricamente.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------
+% Diapositiva 6: Simulación CFD Granular (Llenado)
+%----------------------------------------------------------------------
+\begin{frame}{Simulación CFD Granular: Llenado de la Cavidad}
+  \begin{columns}[T]
+    \begin{column}{0.40\textwidth}
+      \begin{itemize}
+        \item \textbf{Solver:} OpenFOAM (\texttt{twoPhaseEulerFoam}).
+        \item \textbf{Malla:} Anular 3D completa ($360^\circ$), $99\,840$ celdas.
+        \item \textbf{Evaluación:} $t = 0.5\text{ s}, 0.8\text{ s}, 1.2\text{ s}$.
+        \item \textbf{Objetivo:} Verificar llenado completo antes de $1.2\text{ s}$ (masa objetivo $63.73\text{ g}$).
+      \end{itemize}
+      \vspace{0.4em}
+      \includegraphics[width=\textwidth]{img/Buje_llenado.png}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \centering
+      \includegraphics[width=0.92\textwidth]{img/Alpha_particulas_tiempo.png}\\[0.3em]
+      \includegraphics[width=0.92\textwidth]{img/Masa_particulas_tiempo.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------
+% Diapositiva 7: Video de Llenado Granular
+%----------------------------------------------------------------------
+\begin{frame}{Animación CFD: Evolución del Llenado Granular}
+  \begin{center}
+    \includemedia[
+      width=0.78\textwidth,
+      height=0.44\textwidth,
+      activate=pageopen,
+      addresource=img/llenado.avi,
+      flashvars={source=img/llenado.avi&autoPlay=true&loop=true}
+    ]{\fbox{\parbox[c][0.40\textwidth]{0.75\textwidth}{\centering
+      \textbf{Video embebido:} \texttt{img/llenado.avi}\\
+      (Haga clic para reproducir en visor PDF compatible)
+    }}}{VPlayer.swf}
+  \end{center}
+  \vspace{0.2em}
+  \centering\small Distribución temporal de la fracción volumétrica de partículas (\texttt{alpha.particles}) durante el llenado por gravedad.
+\end{frame}
+
+%----------------------------------------------------------------------
+% Diapositiva 8: Simulación FEM 2D Axilsimétrica (Compactación)
+%----------------------------------------------------------------------
+\begin{frame}{Simulación FEM 2D Axilsimétrica: Compactación y Zunchado}
+  \begin{columns}[T]
+    \begin{column}{0.42\textwidth}
+      \begin{itemize}
+        \item \textbf{Implementación:} Modelo 2D axilsimétrico en C++ (\texttt{FEM/compactacion\_axisimetrica.cpp}).
+        \item \textbf{Física:} Campo de densidad verde estimado con Heckel--Janssen.
+        \item \textbf{Evaluación estructural:} Mapas de esfuerzos de von Mises en matriz WC-12\%Co y zuncho AISI D2.
+        \item \textbf{Validación:} Verificación de interferencia de zunchado y $FS \ge 2.0$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{img/Compactacion_axisimetrica.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------
+% Diapositiva 9: Modelo Térmico de Sinterizado
+%----------------------------------------------------------------------
+\begin{frame}{Transferencia de Calor Transitoria en Sinterizado}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Ecuación de Conducción en Cilíndricas}
+      \[
+        \rho(D) c_p \frac{\partial T}{\partial t} = \frac{1}{r}\frac{\partial}{\partial r}\left(k(D) r \frac{\partial T}{\partial r}\right) + \frac{\partial}{\partial z}\left(k(D)\frac{\partial T}{\partial z}\right)
+      \]
+      \textbf{Propiedades Térmicas ($D = 0.85$)}
+      \begin{itemize}
+        \item $c_p = 480\text{ J/(kg}\cdot\text{K)}$
+        \item $k(D) = 45 D^2 = 32.5125\text{ W/(m}\cdot\text{K)}$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \textbf{Condición Convectivo-Radiativa ($T_\infty = 1120\,^\circ\text{C}$)}
+      \[
+        -k \left.\frac{\partial T}{\partial n}\right|_{\text{pared}} = h_{\text{conv}}(T_s - T_\infty) + \sigma \epsilon (T_s^4 - T_\infty^4)
+      \]
+      \begin{itemize}
+        \item $h_{\text{conv}} = 25\text{ W/(m}^2\cdot\text{K)}$, $\epsilon = 0.65$.
+        \item \textbf{Solver:} OpenFOAM (\texttt{laplacianFoam}), malla 3D de $51\,200$ celdas, transitorio $600\text{ s}$.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------
+% Diapositiva 10: Resultados Térmicos
+%----------------------------------------------------------------------
+\begin{frame}{Resultados Térmicos: Homogeneización en el Horno}
+  \begin{columns}[T]
+    \begin{column}{0.38\textwidth}
+      \begin{itemize}
+        \item Calentamiento desde $25\,^\circ\text{C}$ ($298.15\text{ K}$) hasta $1120\,^\circ\text{C}$ ($1393.15\text{ K}$).
+        \item Criterio de homogeneización térmica: $\Delta T = T_{\max} - T_{\min} < 5\,^\circ\text{C}$ y $T_{\min} \ge 1115\,^\circ\text{C}$.
+      \end{itemize}
+      \vspace{0.4em}
+      \includegraphics[width=\textwidth]{img/Buje_sinterizado.png}
+    \end{column}
+    \begin{column}{0.60\textwidth}
+      \centering
+      \includegraphics[width=0.92\textwidth]{img/Perfil_temperatura_espesor.png}\\[0.3em]
+      \includegraphics[width=0.92\textwidth]{img/Graficas_sinterizado.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------
+% Diapositiva 11: Videos de Simulación Térmica
+%----------------------------------------------------------------------
+\begin{frame}{Animaciones Térmicas: Campo $T$ y Gradientes}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{Temperatura $T$}\\[0.3em]
+      \includemedia[
+        width=\textwidth,
+        height=0.28\textwidth,
+        activate=pageopen,
+        addresource=img/T.avi,
+        flashvars={source=img/T.avi&autoPlay=true&loop=true}
+      ]{\fbox{\parbox[c][0.25\textwidth]{0.95\textwidth}{\centering \small \texttt{img/T.avi}}}}{VPlayer.swf}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{Gradiente $\nabla_x T$}\\[0.3em]
+      \includemedia[
+        width=\textwidth,
+        height=0.28\textwidth,
+        activate=pageopen,
+        addresource=img/GradTx.avi,
+        flashvars={source=img/GradTx.avi&autoPlay=true&loop=true}
+      ]{\fbox{\parbox[c][0.25\textwidth]{0.95\textwidth}{\centering \small \texttt{img/GradTx.avi}}}}{VPlayer.swf}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{Gradiente $\nabla_y T$}\\[0.3em]
+      \includemedia[
+        width=\textwidth,
+        height=0.28\textwidth,
+        activate=pageopen,
+        addresource=img/GradTy.avi,
+        flashvars={source=img/GradTy.avi&autoPlay=true&loop=true}
+      ]{\fbox{\parbox[c][0.25\textwidth]{0.95\textwidth}{\centering \small \texttt{img/GradTy.avi}}}}{VPlayer.swf}
+    \end{column}
+  \end{columns}
+  \vspace{0.6em}
+  \centering\small Evolución transitoria de la temperatura y sus gradientes espaciales durante el ciclo de sinterizado ($600\text{ s}$).
+\end{frame}
+
+%----------------------------------------------------------------------
+% Diapositiva 12: Entregables y Estructura del Proyecto
+%----------------------------------------------------------------------
+\begin{frame}{Entregables y Estructura del Repositorio}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Entregables Desarrollados}
+      \begin{enumerate}
+        \item \textbf{Memoria de Cálculo Analítico:} Dimensionamiento de cavidad, fuerza de prensado y zunchado (\texttt{Memoria\_calculo\_PM.ipynb}).
+        \item \textbf{Modelación Numérica:}
+          \begin{itemize}
+            \item CFD Granular 3D (\texttt{OpenFOAM/caso\_llenado\_buje/}).
+            \item FEM 2D Axilsimétrico (\texttt{FEM/}).
+            \item Térmico Sinterizado (\texttt{OpenFOAM/caso\_sinterizado\_buje/}).
+          \end{itemize}
+        \item \textbf{Planos e Informe:} Plano 2D normalizado y entregable final (\texttt{Proyecto\_PM\_entregable.ipynb}).
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \textbf{Herramientas Utilizadas}
+      \begin{itemize}
+        \item \textbf{CFD / Térmico:} OpenFOAM v2412 + ParaView.
+        \item \textbf{FEM:} Solver axilsimétrico C++ y R.
+        \item \textbf{Cálculo:} Python / Jupyter Notebooks.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------
+% Diapositiva 13: Conclusiones
+%----------------------------------------------------------------------
+\begin{frame}{Conclusiones}
+  \begin{itemize}
+    \item Se integró el diseño mecánico del herramental con modelos analíticos (Heckel, Janssen, zunchado) y simulaciones multifísicas (CFD, FEM, transferencia de calor).
+    \item El diseño de la matriz zunchada (WC-12\%Co + AISI D2) garantiza la integridad estructural bajo presiones de compactación con $FS \ge 2.0$.
+    \item La simulación granular en OpenFOAM permite evaluar la dinámica de llenado frente al límite industrial de $1.2\text{ s}$ ($12\text{ piezas/min}$).
+    \item El análisis térmico transitorio determina el tiempo requerido para alcanzar homogeneización ($\Delta T < 5\,^\circ\text{C}$) a $1120\,^\circ\text{C}$.
+    \item \textbf{Trabajo futuro:} Incorporar expansión elástica (\emph{springback}) en la eyección y contracción anisotrópica en fase líquida del cobre ($1085$--$1120\,^\circ\text{C}$).
+  \end{itemize}
+\end{frame}
+
+\end{document}

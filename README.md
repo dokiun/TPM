@@ -33,7 +33,7 @@ La geometría cilíndrica permite simplificar algunos análisis a un **modelo 2D
 
 ### 2. Modelación Numérica
 - **Flujo y llenado (CFD granular):** El caso OpenFOAM implementado es tridimensional y usa un modelo Euler–Euler granular, no DEM ni CFD–DEM. Debe evaluarse en $t = 0.5\text{ s}, 0.8\text{ s}, 1.2\text{ s}$.
-- **Compactación y esfuerzos (FEM 2D axilsimétrico):** El entregable pendiente es el gradiente de densidad relativa en verde y los esfuerzos de von Mises en la matriz. No forma parte de los dos casos OpenFOAM descritos aquí.
+- **Compactación y esfuerzos (FEM 2D axisimétrico):** El entregable ejecutable por terminal está descrito en [FEM/README.md](FEM/README.md). Incluye el campo de densidad estimado con Heckel–Janssen, los mapas de von Mises en matriz WC y zuncho D2 y una interferencia candidata. La densificación del polvo se impone con la ley analítica; no es un material elastoplástico calibrado ni una certificación de herramienta.
 - **Transferencia de calor (sinterizado):** El caso OpenFOAM actual resuelve la conducción transitoria en un anillo 3D desde $25\,^\circ\text{C}$ hacia $1120\,^\circ\text{C}$, con convección y radiación en sus superficies. Usa $k(D)=45D^2$ evaluada para una densidad relativa uniforme $D=0.85$; no actualiza la densidad ni las propiedades durante el ciclo.
 
 ---
@@ -144,10 +144,28 @@ campos iniciales y los diccionarios de configuración.
 
 ---
 
+## 📊 Presentación del Proyecto (Beamer)
+
+Se incluye el archivo [beamer.tex](beamer.tex) con una presentación de **13 diapositivas** en formato horizontal (`16:9`) para la asignatura **Teoría de Procesos de Manufactura** (Universidad Nacional de Colombia).
+
+- **Integrantes:** Julián Mateo Vargas Riveros, Iván Alejandro Tunjano Lopez, Jimena Catherine Barajas Fajardo.
+- **Contenido:** Enunciado y requerimientos, geometría y propiedades de la mezcla `FC-0208`, materiales del herramental (`WC-12%Co` y `AISI D2`), modelos analíticos (Heckel, Janssen, zunchado), simulaciones CFD granular y FEM 2D axilsimétrica, análisis térmico de sinterizado, entregables y conclusiones.
+- **Multimedia:** Integra las figuras de `img/` y empaqueta los videos (`img/llenado.avi`, `img/T.avi`, `img/GradTx.avi`, `img/GradTy.avi`) mediante el paquete `media9`.
+
+Para compilar el PDF principal en la raíz:
+
+```bash
+pdflatex -jobname=main beamer.tex
+pdflatex -jobname=main beamer.tex
+```
+
+---
+
 ## 📂 Estructura del Repositorio
 
 ```text
 ├── README.md
+├── beamer.tex                          # Presentación Beamer (13 diapositivas, 16:9)
 ├── proyecto.md                         # Enunciado y rúbrica del proyecto
 ├── Memoria_calculo_PM.ipynb             # Memoria de cálculo
 ├── Memoria_calculo_PM_trabajo.ipynb     # Notebook de trabajo
