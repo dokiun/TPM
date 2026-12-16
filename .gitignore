@@ -1,0 +1,21 @@
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local VS Code workspace settings
+.vscode/
+
+# OpenFOAM results and generated mesh data
+OpenFOAM/**/[1-9]*/
+OpenFOAM/**/0.[0-9]*/
+OpenFOAM/**/processor*/
+OpenFOAM/**/postProcessing/
+OpenFOAM/**/constant/polyMesh/
+OpenFOAM/**/dynamicCode/
+OpenFOAM/**/log.*
+OpenFOAM/**/VTK/
+OpenFOAM/**/slurm-*.out
+OpenFOAM/**/slurm-*.err

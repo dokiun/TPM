@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ -z "${WM_PROJECT_DIR:-}" ]]; then
+    if [[ -f /usr/lib/openfoam/openfoam2412/etc/bashrc ]]; then
+        source /usr/lib/openfoam/openfoam2412/etc/bashrc
+    else
+        echo "OpenFOAM v2412 is not loaded; source its etc/bashrc first." >&2
+        exit 1
+    fi
+fi
+
+cd "$(dirname "$0")"
+source "$WM_PROJECT_DIR/bin/tools/RunFunctions"
+
+python3 createMesh.py
+runApplication blockMesh
+runApplication checkMesh -allGeometry -allTopology
+runApplication laplacianFoam

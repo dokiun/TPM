@@ -32,7 +32,35 @@ Desde esta carpeta:
 
 El script carga OpenFOAM v2412 si no está inicializado, restaura `0.orig`, genera la malla, ejecuta `checkMesh`, inicializa las fases y lanza `twoPhaseEulerFoam`. Las salidas se escriben cada 0.1 s, incluyendo los tiempos solicitados de 0.5, 0.8 y 1.2 s. Revisa `log.checkMesh` y `log.twoPhaseEulerFoam`; no se considera un resultado válido si el solver termina con error o fracciones de fase no físicas.
 
-`Allrun` ejecuta el solver en serie. Para aprovechar un clúster en paralelo, hay que añadir la descomposición MPI y el lanzamiento compatibles con la cantidad de procesos y el entorno del clúster; esos parámetros quedan pendientes porque aún no se especificó ese entorno.
+`Allrun` ejecuta el solver en serie para pruebas locales. Para el clúster se
+preparó `run_fill.slurm`, que lanza el caso con seis tareas.
+
+## Ejecución en Slurm (6 tareas)
+
+`run_fill.slurm` usa `system/decomposeParDict` con seis subdominios, limpia
+resultados anteriores, restaura `0.orig`, genera y revisa la malla, inicializa
+las fases, ejecuta `twoPhaseEulerFoam` con `srun` y reconstruye los campos.
+El nombre del módulo depende del clúster; cárgalo antes de enviar el trabajo o
+define `OPENFOAM_MODULE`/`OPENFOAM_BASHRC` al ejecutar `sbatch`:
+
+```bash
+cd OpenFOAM/caso_llenado_buje
+OPENFOAM_MODULE=openfoam/v2412 sbatch run_fill.slurm
+```
+
+Sustituye `openfoam/v2412` por el nombre real del módulo. También puedes
+exportar `OPENFOAM_BASHRC` con la ruta al `etc/bashrc` de v2412. Ajusta el
+límite de tiempo/memoria del encabezado `#SBATCH` a las políticas del clúster.
+El control de escritura conserva como máximo ocho tiempos de campo; se
+mantienen los resultados de 0.5, 0.8 y 1.2 s.
+
+El function object `particleMass` escribe una serie temporal de masa integrada
+(`volIntegrate(alpha.particles) * 7850`, en kg). `fillProfileProbes` escribe
+`alpha.particles` y `U.particles` en cinco alturas de la cavidad cada 0.01 s.
+Usa esos datos para curvas temporales y los campos reconstruidos para mapas de
+fracción de sólidos y velocidad en ParaView.
+El script se detiene si ya existe `postProcessing`, para no mezclar curvas de
+distintas ejecuciones; archiva esa carpeta antes de volver a enviar el trabajo.
 
 Para inspeccionar geometría y campos en ParaView, abre el caso con `paraFoam -case .` desde esta carpeta. Visualiza `alpha.particles` para el frente/llenado y `U.particles` para la velocidad.
 

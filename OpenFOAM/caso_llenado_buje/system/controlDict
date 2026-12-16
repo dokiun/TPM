@@ -30,7 +30,7 @@ writeControl    adjustableRunTime;
 
 writeInterval   0.1;
 
-purgeWrite      0;
+purgeWrite      8;
 
 writeFormat     ascii;
 
@@ -49,6 +49,44 @@ adjustTimeStep  yes;
 maxCo           0.2;
 
 maxDeltaT       1e-4;
+
+functions
+{
+    particleMass
+    {
+        type            volFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (alpha.particles);
+        operation       volIntegrate;
+        regionType      all;
+        scalingFactor   7850;
+        executeControl  adjustableRunTime;
+        executeInterval 0.01;
+        writeControl    adjustableRunTime;
+        writeInterval   0.01;
+    }
+
+    fillProfileProbes
+    {
+        type                probes;
+        libs                ("libsampling.so");
+        probeLocations
+        (
+            (0.0122142492 0.0002998430 0.0043263)
+            (0.0122142492 0.0002998430 0.0129789)
+            (0.0122142492 0.0002998430 0.0216315)
+            (0.0122142492 0.0002998430 0.0302841)
+            (0.0122142492 0.0002998430 0.0389367)
+        );
+        fields              (alpha.particles U.particles);
+        interpolationScheme cell;
+        includeOutOfBounds  false;
+        executeControl      adjustableRunTime;
+        executeInterval     0.01;
+        writeControl        adjustableRunTime;
+        writeInterval       0.01;
+    }
+}
 
 
 // ************************************************************************* //

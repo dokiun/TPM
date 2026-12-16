@@ -1,0 +1,43 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| OpenFOAM: The Open Source CFD Toolbox                                   |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      qr;
+}
+
+dimensions      [1 0 -3 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    topSurface
+    {
+        type            fixedValue;
+        value           uniform 213600.9863;
+    }
+
+    bottomWall
+    {
+        type            fixedValue;
+        value           uniform 213600.9863;
+    }
+
+    innerWall
+    {
+        type            fixedValue;
+        value           uniform 213600.9863;
+    }
+
+    outerWall
+    {
+        type            fixedValue;
+        value           uniform 213600.9863;
+    }
+}
+
+// ************************************************************************* //

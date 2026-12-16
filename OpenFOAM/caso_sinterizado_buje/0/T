@@ -1,0 +1,87 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| OpenFOAM: The Open Source CFD Toolbox                                   |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 298.15;
+
+boundaryField
+{
+    topSurface
+    {
+        type            externalWallHeatFluxTemperature;
+        mode            coefficient;
+        h               uniform 25;
+        Ta              uniform 1393.15;
+        emissivity      0.65;
+        qr              qr;
+        kappaMethod     function;
+        kappa
+        {
+            type        constant;
+            value       32.5125;
+        }
+        value           uniform 298.15;
+    }
+
+    bottomWall
+    {
+        type            externalWallHeatFluxTemperature;
+        mode            coefficient;
+        h               uniform 25;
+        Ta              uniform 1393.15;
+        emissivity      0.65;
+        qr              qr;
+        kappaMethod     function;
+        kappa
+        {
+            type        constant;
+            value       32.5125;
+        }
+        value           uniform 298.15;
+    }
+
+    innerWall
+    {
+        type            externalWallHeatFluxTemperature;
+        mode            coefficient;
+        h               uniform 25;
+        Ta              uniform 1393.15;
+        emissivity      0.65;
+        qr              qr;
+        kappaMethod     function;
+        kappa
+        {
+            type        constant;
+            value       32.5125;
+        }
+        value           uniform 298.15;
+    }
+
+    outerWall
+    {
+        type            externalWallHeatFluxTemperature;
+        mode            coefficient;
+        h               uniform 25;
+        Ta              uniform 1393.15;
+        emissivity      0.65;
+        qr              qr;
+        kappaMethod     function;
+        kappa
+        {
+            type        constant;
+            value       32.5125;
+        }
+        value           uniform 298.15;
+    }
+}
+
+// ************************************************************************* //

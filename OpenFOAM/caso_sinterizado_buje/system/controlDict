@@ -1,0 +1,262 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+
+application         laplacianFoam;
+startFrom           startTime;
+startTime           0;
+stopAt              endTime;
+endTime             600;
+deltaT              0.1;
+writeControl        adjustableRunTime;
+writeInterval       75;
+purgeWrite          8;
+writeFormat         ascii;
+writePrecision      8;
+writeCompression    off;
+timeFormat          general;
+timePrecision       8;
+runTimeModifiable   yes;
+
+functions
+{
+    loadIncidentRadiation
+    {
+        type            readFields;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (qr);
+        readOnStart     true;
+        executeControl  none;
+    }
+
+    temperatureExtrema
+    {
+        type            fieldMinMax;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        location        yes;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    temperatureAverage
+    {
+        type            volFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       volAverage;
+        regionType      all;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    temperatureProbes
+    {
+        type                probes;
+        libs                ("libsampling.so");
+        probeLocations
+        (
+            (0.0094676161 0.0002324169 0.0099287169)
+            (0.0122162788 0.0002998928 0.0099287169)
+            (0.0149649416 0.0003673687 0.0099287169)
+            (0.0122162788 0.0002998928 0.0002545825)
+            (0.0122162788 0.0002998928 0.0201120163)
+        );
+        fields              (T);
+        interpolationScheme cell;
+        includeOutOfBounds  false;
+        executeControl      adjustableRunTime;
+        executeInterval     1;
+        writeControl        adjustableRunTime;
+        writeInterval       1;
+    }
+
+    innerWallTAverage
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       areaAverage;
+        regionType      patch;
+        name            innerWall;
+        writeArea       yes;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    innerWallTMin
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       min;
+        regionType      patch;
+        name            innerWall;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    innerWallTMax
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       max;
+        regionType      patch;
+        name            innerWall;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    outerWallTAverage
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       areaAverage;
+        regionType      patch;
+        name            outerWall;
+        writeArea       yes;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    outerWallTMin
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       min;
+        regionType      patch;
+        name            outerWall;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    outerWallTMax
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       max;
+        regionType      patch;
+        name            outerWall;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    topSurfaceTAverage
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       areaAverage;
+        regionType      patch;
+        name            topSurface;
+        writeArea       yes;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    topSurfaceTMin
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       min;
+        regionType      patch;
+        name            topSurface;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    topSurfaceTMax
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       max;
+        regionType      patch;
+        name            topSurface;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    bottomWallTAverage
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       areaAverage;
+        regionType      patch;
+        name            bottomWall;
+        writeArea       yes;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    bottomWallTMin
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       min;
+        regionType      patch;
+        name            bottomWall;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+
+    bottomWallTMax
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        fields          (T);
+        operation       max;
+        regionType      patch;
+        name            bottomWall;
+        executeControl  adjustableRunTime;
+        executeInterval 1;
+        writeControl    adjustableRunTime;
+        writeInterval   1;
+    }
+}
+
+// ************************************************************************* //

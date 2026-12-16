@@ -1,0 +1,9 @@
+/[1-9]*/
+/0.[0-9]*/
+/constant/polyMesh/
+/system/blockMeshDict
+/log.*
+/postProcessing/
+/__pycache__/
+/*.foam
+!/caso_sinterizado_buje.foam
